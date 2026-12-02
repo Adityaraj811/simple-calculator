@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simple Calculator · Python</title>
+  <meta name="description" content="A simple GUI calculator whose engine is written in Python and runs in your browser.">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff9f0a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial'%3E=%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="calculator" aria-label="Calculator">
+      <div class="screen">
+        <div id="expression" class="expression" aria-live="polite"></div>
+        <output id="display" class="display" aria-live="polite" aria-atomic="true">0</output>
+      </div>
+
+      <div class="keys" id="keys">
+        <button class="key func" data-key="C" aria-label="All clear">AC</button>
+        <button class="key func" data-key="NEG" aria-label="Toggle sign">±</button>
+        <button class="key func" data-key="%" aria-label="Percent">%</button>
+        <button class="key op" data-key="/" aria-label="Divide">÷</button>
+
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key op" data-key="*" aria-label="Multiply">×</button>
+
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key op" data-key="-" aria-label="Subtract">−</button>
+
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key op" data-key="+" aria-label="Add">+</button>
+
+        <button class="key" data-key="BACK" aria-label="Backspace">⌫</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key op equals" data-key="=" aria-label="Equals">=</button>
+      </div>
+
+      <div id="overlay" class="overlay" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="overlay-text">Loading Python engine…</p>
+        <button id="retry" class="retry" hidden>Retry</button>
+      </div>
+    </section>
+
+    <p class="note">
+      Calculator logic is written in <strong>Python</strong> and runs in your browser via
+      <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>.
+      Keyboard works too: <kbd>0–9</kbd> <kbd>+ − * /</kbd> <kbd>Enter</kbd> <kbd>Backspace</kbd> <kbd>Esc</kbd>
+    </p>
+    <p class="note"><a href="https://github.com/Adityaraj811/simple-calculator" target="_blank" rel="noopener">View source on GitHub</a></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
